@@ -4,7 +4,13 @@
 <section class="admin">
   <div class="section-heading">
     <h1>Administration</h1>
-    <a class="read-more" href="/admin/articles/new">Nouvel article</a>
+    <div class="actions">
+      <a class="read-more" href="/admin/articles/new">Nouvel article</a>
+      <form method="post" action="/admin/logout">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="link-button">Se déconnecter</button>
+      </form>
+    </div>
   </div>
   <div class="table-wrapper">
     <table>
