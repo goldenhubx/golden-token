@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Golden Token</p>
+  <h1>L’IA avance. Comprendons-la.</h1>
+  <p class="hero-text">Actualités, décryptages et repères sur l’intelligence artificielle et la data.</p>
+</section>
+<section aria-label="Derniers articles">
+  <div class="section-heading">
+    <h2>Derniers articles</h2>
+    <span>{{ articles | length }} article(s)</span>
+  </div>
+  <div class="article-grid">
+    {% for article in articles %}
+      <article class="card">
+        <div class="card-meta">
+          <span class="badge">{{ article.category }}</span>
+          <time datetime="{{ article.published_at }}">{{ article.published_at }}</time>
+        </div>
+        <h3><a href="/articles/{{ article.slug }}">{{ article.title }}</a></h3>
+        <p>{{ article.excerpt }}</p>
+        <a class="read-more" href="/articles/{{ article.slug }}">Lire l’article →</a>
+      </article>
+    {% else %}
+      <p>Aucun article pour le moment.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock content %}

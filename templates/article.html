@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="article">
+  <a class="back-link" href="/">← Tous les articles</a>
+  <div class="card-meta">
+    <span class="badge">{{ article.category }}</span>
+    <time datetime="{{ article.published_at }}">{{ article.published_at }}</time>
+  </div>
+  <h1>{{ article.title }}</h1>
+  <p class="lead">{{ article.excerpt }}</p>
+  <div class="article-content">
+    {% for paragraph in paragraphs %}
+      <p>{{ paragraph }}</p>
+    {% endfor %}
+  </div>
+</article>
+{% endblock content %}

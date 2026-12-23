@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Golden Token, actualités et décryptages sur l’intelligence artificielle et la data.">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">Golden Token</a>
+        <span class="tagline">IA & Data</span>
+      </div>
+    </header>
+    <main class="container">
+      {% block content %}{% endblock content %}
+    </main>
+    <footer class="site-footer">
+      <div class="container">Golden Token — l’actu IA et data, sans le bruit.</div>
+    </footer>
+  </body>
+</html>
