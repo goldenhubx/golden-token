@@ -9,6 +9,9 @@
   </div>
   <h1>{{ article.title }}</h1>
   <p class="lead">{{ article.excerpt }}</p>
+  {% if article.source_url %}
+    <p class="source">Source : <a href="{{ article.source_url }}" target="_blank" rel="noopener noreferrer">{{ article.source_name | default(value="Source originale") }}</a></p>
+  {% endif %}
   <div class="article-content">
     {% for paragraph in paragraphs %}
       <p>{{ paragraph }}</p>

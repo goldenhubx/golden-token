@@ -5,10 +5,12 @@ Blog d’actualités et de décryptages sur l’intelligence artificielle et la 
 ## Fonctionnalités
 
 - Accueil avec les articles triés par date
-- Pages de lecture individuelles
-- Catégories IA et Data
+- Filtres par catégorie IA ou Data
+- Recherche dans les titres, extraits et contenus
+- Pages de lecture individuelles avec lien vers la source
+- Administration pour créer, modifier et supprimer des articles
 - Articles stockés dans SQLite
-- Migrations SQLx et contenu d’exemple au démarrage
+- Migrations SQLx et actualités sourcées au démarrage
 
 ## Stack
 
@@ -32,6 +34,16 @@ Pour utiliser une autre base SQLite :
 DATABASE_URL=sqlite:///tmp/golden-token.db?mode=rwc cargo run
 ```
 
+## Administration
+
+L’administration est disponible sur `/admin` lorsqu’une variable `ADMIN_PASSWORD` est définie. Le nom d’utilisateur est `admin` par défaut et peut être changé avec `ADMIN_USERNAME`.
+
+```bash
+ADMIN_PASSWORD='ton-mot-de-passe' cargo run
+```
+
+L’administration utilise une authentification Basic Auth et un jeton CSRF. Pour une mise en production exposée à Internet, utilise HTTPS et une solution d’authentification plus robuste.
+
 ## Tests
 
 ```bash
@@ -40,4 +52,4 @@ cargo test
 
 ## Contenu
 
-Trois articles d’exemple sont insérés si leurs slugs sont absents. Pour publier tes propres actualités, remplace les exemples dans `src/articles.rs` ou ajoute des articles dans la table `articles` avec un slug unique, une catégorie `IA` ou `Data` et une date au format `AAAA-MM-JJ`.
+Quatre actualités sourcées sont insérées si leurs slugs sont absents. Les anciens articles d’exemple sont supprimés par la migration `0002`. Pour publier tes propres actualités, utilise l’administration ou ajoute des articles dans la table `articles` avec un slug unique, une catégorie `IA` ou `Data` et une date au format `AAAA-MM-JJ`.

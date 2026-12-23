@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="admin">
+  <div class="section-heading">
+    <h1>Administration</h1>
+    <a class="read-more" href="/admin/articles/new">Nouvel article</a>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Titre</th>
+          <th>Catégorie</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for article in articles %}
+          <tr>
+            <td><a href="/articles/{{ article.slug }}">{{ article.title }}</a></td>
+            <td>{{ article.category }}</td>
+            <td>{{ article.published_at }}</td>
+            <td class="actions">
+              <a href="/admin/articles/{{ article.id }}/edit">Modifier</a>
+              <form method="post" action="/admin/articles/{{ article.id }}/delete">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit" class="link-button">Supprimer</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock content %}
