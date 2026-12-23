@@ -3,18 +3,26 @@ use crate::articles::{
     update_article, Article, ArticleInput,
 };
 use crate::web::{app_error, render, AppError, AppState};
+use argon2::{
+    password_hash::{phc::PasswordHash, PasswordVerifier},
+    Argon2,
+};
 use axum::{
     extract::{Form, FromRequestParts, Path, State},
-    http::{header, request::Parts, StatusCode},
+    http::{request::Parts, Method, StatusCode},
     response::{Html, IntoResponse, Redirect, Response},
     routing::{get, post},
     Router,
 };
-use base64::{engine::general_purpose::STANDARD, Engine as _};
 use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
 use subtle::ConstantTimeEq;
 use tera::Context;
+use tower_sessions::Session;
+use uuid::Uuid;
+
+const AUTH_KEY: &str = "admin_authenticated";
+const CSRF_KEY: &str = "csrf_token";
 
 pub struct AdminAuth;
 
@@ -23,50 +31,31 @@ impl FromRequestParts<AppState> for AdminAuth {
 
     async fn from_request_parts(
         parts: &mut Parts,
-        state: &AppState,
+        _state: &AppState,
     ) -> Result<Self, Self::Rejection> {
-        let Some(config) = state.admin.as_ref() else {
-            return Err((
-                StatusCode::SERVICE_UNAVAILABLE,
-                "Administration désactivée : définissez ADMIN_PASSWORD.",
-            )
-                .into_response());
+        let Some(session) = parts.extensions.get::<Session>() else {
+            return Err(unauthorized(&parts.method));
         };
-        let Some(value) = parts
-            .headers
-            .get(header::AUTHORIZATION)
-            .and_then(|value| value.to_str().ok())
-        else {
-            return Err(unauthorized());
-        };
-        let Some(encoded) = value.strip_prefix("Basic ") else {
-            return Err(unauthorized());
-        };
-        let decoded = STANDARD.decode(encoded).map_err(|_| unauthorized())?;
-        let credentials = String::from_utf8(decoded).map_err(|_| unauthorized())?;
-        let Some((username, password)) = credentials.split_once(':') else {
-            return Err(unauthorized());
-        };
-        let username_matches: bool = username.as_bytes().ct_eq(config.username.as_bytes()).into();
-        let password_matches: bool = password.as_bytes().ct_eq(config.password.as_bytes()).into();
-        if !username_matches || !password_matches {
-            return Err(unauthorized());
+        let authenticated = session
+            .get::<bool>(AUTH_KEY)
+            .await
+            .ok()
+            .flatten()
+            .unwrap_or(false);
+        if !authenticated {
+            return Err(unauthorized(&parts.method));
         }
 
         Ok(AdminAuth)
     }
 }
 
-fn unauthorized() -> Response {
-    (
-        StatusCode::UNAUTHORIZED,
-        [(
-            header::WWW_AUTHENTICATE,
-            "Basic realm=\"Golden Token admin\"",
-        )],
-        "Authentification requise",
-    )
-        .into_response()
+fn unauthorized(method: &Method) -> Response {
+    if method == Method::GET {
+        Redirect::to("/admin/login").into_response()
+    } else {
+        (StatusCode::UNAUTHORIZED, "Authentification requise").into_response()
+    }
 }
 
 fn forbidden() -> Response {
@@ -77,8 +66,36 @@ fn not_found() -> Response {
     (StatusCode::NOT_FOUND, "Article introuvable").into_response()
 }
 
-fn valid_csrf(state: &AppState, token: &str) -> bool {
-    token.as_bytes().ct_eq(state.csrf_token.as_bytes()).into()
+fn service_unavailable() -> Response {
+    (
+        StatusCode::SERVICE_UNAVAILABLE,
+        "Administration désactivée : définissez ADMIN_PASSWORD_HASH.",
+    )
+        .into_response()
+}
+
+async fn is_authenticated(session: &Session) -> Result<bool, AppError> {
+    Ok(session
+        .get::<bool>(AUTH_KEY)
+        .await
+        .map_err(app_error)?
+        .unwrap_or(false))
+}
+
+async fn ensure_csrf(session: &Session) -> Result<String, AppError> {
+    if let Some(token) = session.get::<String>(CSRF_KEY).await.map_err(app_error)? {
+        return Ok(token);
+    }
+    let token = Uuid::new_v4().to_string();
+    session.insert(CSRF_KEY, &token).await.map_err(app_error)?;
+    Ok(token)
+}
+
+async fn valid_csrf(session: &Session, token: &str) -> bool {
+    let Ok(Some(expected)) = session.get::<String>(CSRF_KEY).await else {
+        return false;
+    };
+    token.as_bytes().ct_eq(expected.as_bytes()).into()
 }
 
 #[derive(Debug, Default, Serialize, Deserialize)]
@@ -165,6 +182,13 @@ impl ArticleForm {
 }
 
 #[derive(Deserialize)]
+struct LoginForm {
+    csrf_token: String,
+    username: String,
+    password: String,
+}
+
+#[derive(Deserialize)]
 struct DeleteForm {
     csrf_token: String,
 }
@@ -172,55 +196,135 @@ struct DeleteForm {
 pub fn router() -> Router<AppState> {
     Router::new()
         .route("/", get(index))
+        .route("/login", get(login_page).post(login))
+        .route("/logout", post(logout))
         .route("/articles/new", get(new))
         .route("/articles", post(create))
         .route("/articles/{id}/edit", get(edit).post(update))
         .route("/articles/{id}/delete", post(delete))
 }
 
-async fn index(_auth: AdminAuth, State(state): State<AppState>) -> Result<Response, AppError> {
+async fn index(
+    _auth: AdminAuth,
+    State(state): State<AppState>,
+    session: Session,
+) -> Result<Response, AppError> {
     let articles = list_articles(&state.db).await.map_err(app_error)?;
+    let csrf_token = ensure_csrf(&session).await?;
     let mut context = Context::new();
     context.insert("title", "Administration — Golden Token");
     context.insert("articles", &articles);
-    context.insert("csrf_token", &state.csrf_token);
+    context.insert("csrf_token", &csrf_token);
     let html = render(&state, "admin_index.html", &context)?;
 
     Ok(Html(html).into_response())
 }
 
-async fn new(_auth: AdminAuth, State(state): State<AppState>) -> Result<Response, AppError> {
+async fn login_page(State(state): State<AppState>, session: Session) -> Result<Response, AppError> {
+    if state.admin.is_none() {
+        return Ok(service_unavailable());
+    }
+    if is_authenticated(&session).await? {
+        return Ok(Redirect::to("/admin").into_response());
+    }
+    render_login(&state, &session, None, StatusCode::OK).await
+}
+
+async fn login(
+    State(state): State<AppState>,
+    session: Session,
+    Form(form): Form<LoginForm>,
+) -> Result<Response, AppError> {
+    if state.admin.is_none() {
+        return Ok(service_unavailable());
+    }
+    if !valid_csrf(&session, &form.csrf_token).await {
+        return Ok(forbidden());
+    }
+    let Some(config) = state.admin.as_ref() else {
+        return Ok(service_unavailable());
+    };
+    let username_matches: bool = form
+        .username
+        .as_bytes()
+        .ct_eq(config.username.as_bytes())
+        .into();
+    let password_hash = PasswordHash::new(&config.password_hash).map_err(app_error)?;
+    let password_matches = Argon2::default()
+        .verify_password(form.password.as_bytes(), &password_hash)
+        .is_ok();
+    if !username_matches || !password_matches {
+        return render_login(
+            &state,
+            &session,
+            Some("Identifiants invalides."),
+            StatusCode::UNAUTHORIZED,
+        )
+        .await;
+    }
+
+    session.cycle_id().await.map_err(app_error)?;
+    session.insert(AUTH_KEY, true).await.map_err(app_error)?;
+    session
+        .insert(CSRF_KEY, Uuid::new_v4().to_string())
+        .await
+        .map_err(app_error)?;
+    Ok(Redirect::to("/admin").into_response())
+}
+
+async fn logout(
+    _auth: AdminAuth,
+    session: Session,
+    Form(form): Form<DeleteForm>,
+) -> Result<Response, AppError> {
+    if !valid_csrf(&session, &form.csrf_token).await {
+        return Ok(forbidden());
+    }
+    session.flush().await.map_err(app_error)?;
+    Ok(Redirect::to("/admin/login").into_response())
+}
+
+async fn new(
+    _auth: AdminAuth,
+    State(state): State<AppState>,
+    session: Session,
+) -> Result<Response, AppError> {
     let form = ArticleForm {
         category: "IA".to_owned(),
         ..Default::default()
     };
     render_form(
         &state,
+        &session,
         "/admin/articles",
         "Nouvel article",
         &form,
         None,
         StatusCode::OK,
     )
+    .await
 }
 
 async fn create(
     _auth: AdminAuth,
     State(state): State<AppState>,
+    session: Session,
     Form(form): Form<ArticleForm>,
 ) -> Result<Response, AppError> {
-    if !valid_csrf(&state, &form.csrf_token) {
+    if !valid_csrf(&session, &form.csrf_token).await {
         return Ok(forbidden());
     }
     if let Err(error) = form.validate() {
         return render_form(
             &state,
+            &session,
             "/admin/articles",
             "Nouvel article",
             &form,
             Some(&error),
             StatusCode::BAD_REQUEST,
-        );
+        )
+        .await;
     }
     if get_article_by_slug(&state.db, &form.slug)
         .await
@@ -229,12 +333,14 @@ async fn create(
     {
         return render_form(
             &state,
+            &session,
             "/admin/articles",
             "Nouvel article",
             &form,
             Some("Ce slug existe déjà."),
             StatusCode::CONFLICT,
-        );
+        )
+        .await;
     }
 
     let input = form.into_input();
@@ -246,6 +352,7 @@ async fn edit(
     _auth: AdminAuth,
     State(state): State<AppState>,
     Path(id): Path<i64>,
+    session: Session,
 ) -> Result<Response, AppError> {
     let Some(article) = get_article_by_id(&state.db, id).await.map_err(app_error)? else {
         return Ok(not_found());
@@ -254,33 +361,38 @@ async fn edit(
     let action = format!("/admin/articles/{id}/edit");
     render_form(
         &state,
+        &session,
         &action,
         "Modifier l’article",
         &form,
         None,
         StatusCode::OK,
     )
+    .await
 }
 
 async fn update(
     _auth: AdminAuth,
     State(state): State<AppState>,
     Path(id): Path<i64>,
+    session: Session,
     Form(form): Form<ArticleForm>,
 ) -> Result<Response, AppError> {
-    if !valid_csrf(&state, &form.csrf_token) {
+    if !valid_csrf(&session, &form.csrf_token).await {
         return Ok(forbidden());
     }
     let action = format!("/admin/articles/{id}/edit");
     if let Err(error) = form.validate() {
         return render_form(
             &state,
+            &session,
             &action,
             "Modifier l’article",
             &form,
             Some(&error),
             StatusCode::BAD_REQUEST,
-        );
+        )
+        .await;
     }
     let Some(existing) = get_article_by_id(&state.db, id).await.map_err(app_error)? else {
         return Ok(not_found());
@@ -293,12 +405,14 @@ async fn update(
     {
         return render_form(
             &state,
+            &session,
             &action,
             "Modifier l’article",
             &form,
             Some("Ce slug existe déjà."),
             StatusCode::CONFLICT,
-        );
+        )
+        .await;
     }
 
     let input = form.into_input();
@@ -315,9 +429,10 @@ async fn delete(
     _auth: AdminAuth,
     State(state): State<AppState>,
     Path(id): Path<i64>,
+    session: Session,
     Form(form): Form<DeleteForm>,
 ) -> Result<Response, AppError> {
-    if !valid_csrf(&state, &form.csrf_token) {
+    if !valid_csrf(&session, &form.csrf_token).await {
         return Ok(forbidden());
     }
     if !delete_article(&state.db, id).await.map_err(app_error)? {
@@ -326,20 +441,38 @@ async fn delete(
     Ok(Redirect::to("/admin").into_response())
 }
 
-fn render_form(
+async fn render_login(
     state: &AppState,
+    session: &Session,
+    error: Option<&str>,
+    status: StatusCode,
+) -> Result<Response, AppError> {
+    let csrf_token = ensure_csrf(session).await?;
+    let mut context = Context::new();
+    context.insert("title", "Connexion — Golden Token");
+    context.insert("csrf_token", &csrf_token);
+    context.insert("error", &error);
+    let html = render(state, "login.html", &context)?;
+
+    Ok((status, Html(html)).into_response())
+}
+
+async fn render_form(
+    state: &AppState,
+    session: &Session,
     action: &str,
     form_title: &str,
     form: &ArticleForm,
     error: Option<&str>,
     status: StatusCode,
 ) -> Result<Response, AppError> {
+    let csrf_token = ensure_csrf(session).await?;
     let mut context = Context::new();
     context.insert("title", "Administration — Golden Token");
     context.insert("form_title", form_title);
     context.insert("action", action);
     context.insert("form", form);
-    context.insert("csrf_token", &state.csrf_token);
+    context.insert("csrf_token", &csrf_token);
     context.insert("error", &error);
     let html = render(state, "admin_form.html", &context)?;
 

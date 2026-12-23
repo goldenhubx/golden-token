@@ -2,8 +2,9 @@ use crate::admin;
 use crate::articles::{get_article_by_slug, list_articles_filtered};
 use anyhow::Error as AnyError;
 use axum::{
-    extract::{Path, Query, State},
-    http::StatusCode,
+    extract::{Path, Query, Request, State},
+    http::{HeaderName, HeaderValue, StatusCode},
+    middleware::{self, Next},
     response::{Html, IntoResponse, Response},
     routing::get,
     Router,
@@ -17,7 +18,7 @@ use tower_http::services::ServeDir;
 #[derive(Clone)]
 pub struct AdminConfig {
     pub username: String,
-    pub password: String,
+    pub password_hash: String,
 }
 
 #[derive(Clone)]
@@ -25,7 +26,6 @@ pub struct AppState {
     pub db: SqlitePool,
     pub tera: Arc<Tera>,
     pub admin: Option<AdminConfig>,
-    pub csrf_token: String,
 }
 
 pub(crate) struct AppError(AnyError);
@@ -58,6 +58,7 @@ pub fn router(state: AppState) -> Router {
         .nest("/admin", admin::router())
         .nest_service("/static", ServeDir::new("static"))
         .with_state(state)
+        .layer(middleware::from_fn(security_headers))
 }
 
 async fn index(
@@ -113,4 +114,34 @@ pub(crate) fn render(
     context: &Context,
 ) -> Result<String, AppError> {
     state.tera.render(template, context).map_err(app_error)
+}
+
+async fn security_headers(request: Request, next: Next) -> Response {
+    let mut response = next.run(request).await;
+    let headers = response.headers_mut();
+    headers.insert(
+        HeaderName::from_static("content-security-policy"),
+        HeaderValue::from_static("default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:"),
+    );
+    headers.insert(
+        HeaderName::from_static("x-content-type-options"),
+        HeaderValue::from_static("nosniff"),
+    );
+    headers.insert(
+        HeaderName::from_static("x-frame-options"),
+        HeaderValue::from_static("DENY"),
+    );
+    headers.insert(
+        HeaderName::from_static("referrer-policy"),
+        HeaderValue::from_static("strict-origin-when-cross-origin"),
+    );
+    headers.insert(
+        HeaderName::from_static("strict-transport-security"),
+        HeaderValue::from_static("max-age=31536000"),
+    );
+    headers.insert(
+        HeaderName::from_static("permissions-policy"),
+        HeaderValue::from_static("camera=(), geolocation=(), microphone=()"),
+    );
+    response
 }
