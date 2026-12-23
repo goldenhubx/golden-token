@@ -6,9 +6,23 @@
   <h1>L’IA avance. Comprendons-la.</h1>
   <p class="hero-text">Actualités, décryptages et repères sur l’intelligence artificielle et la data.</p>
 </section>
+<section class="filters" aria-label="Filtres et recherche">
+  <form method="get" action="/" class="search-form">
+    {% if category %}
+      <input type="hidden" name="categorie" value="{{ category }}">
+    {% endif %}
+    <input type="search" name="q" value="{{ search }}" placeholder="Rechercher un article…" aria-label="Rechercher un article">
+    <button type="submit">Rechercher</button>
+  </form>
+  <div class="filter-links">
+    <a href="/" {% if category == "" %}class="active"{% endif %}>Tous</a>
+    <a href="/?categorie=IA" {% if category == "IA" %}class="active"{% endif %}>IA</a>
+    <a href="/?categorie=Data" {% if category == "Data" %}class="active"{% endif %}>Data</a>
+  </div>
+</section>
 <section aria-label="Derniers articles">
   <div class="section-heading">
-    <h2>Derniers articles</h2>
+    <h2>{% if search %}Résultats pour « {{ search }} »{% else %}Derniers articles{% endif %}</h2>
     <span>{{ articles | length }} article(s)</span>
   </div>
   <div class="article-grid">
@@ -23,7 +37,7 @@
         <a class="read-more" href="/articles/{{ article.slug }}">Lire l’article →</a>
       </article>
     {% else %}
-      <p>Aucun article pour le moment.</p>
+      <p>Aucun article ne correspond à votre recherche.</p>
     {% endfor %}
   </div>
 </section>
