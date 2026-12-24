@@ -22,10 +22,24 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 source "$HOME/.cargo/env"
 ```
 
+### Variante Oracle Linux 9
+
+Si tu utilises Oracle Linux 9, connecte-toi avec l’utilisateur `opc` et installe les prérequis avec :
+
+```bash
+sudo dnf update -y
+sudo dnf install -y curl git gcc make openssl-devel pkgconf-pkg-config sqlite gnupg2
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source "$HOME/.cargo/env"
+sudo dnf install -y dnf-plugins-core
+sudo dnf copr enable @caddy/caddy
+sudo dnf install -y caddy
+```
+
 ## 3. Créer l’utilisateur et récupérer le projet
 
 ```bash
-id golden-token &>/dev/null || sudo useradd --system --user-group --home-dir /opt/golden-token --create-home --shell /usr/sbin/nologin golden-token
+id golden-token &>/dev/null || sudo useradd --system --user-group --home-dir /opt/golden-token --create-home --shell /sbin/nologin golden-token
 sudo install -d -o golden-token -g golden-token /var/lib/golden-token /var/backups/golden-token /etc/golden-token
 sudo git clone https://github.com/goldenhubx/golden-token.git /opt/golden-token
 sudo chown -R "$USER":"$USER" /opt/golden-token
@@ -67,7 +81,7 @@ sudo systemctl status golden-token
 ```bash
 sudo cp /opt/golden-token/deploy/Caddyfile /etc/caddy/Caddyfile
 sudoedit /etc/caddy/Caddyfile
-sudo systemctl reload caddy
+sudo systemctl enable --now caddy
 ```
 
 Remplace `blog.example.com` par ton domaine. Caddy génère automatiquement le certificat HTTPS.
