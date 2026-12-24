@@ -1,5 +1,6 @@
 (() => {
   const root = document.documentElement;
+  const isEnglish = root.lang === "en";
   const themeToggle = document.querySelector("[data-theme-toggle]");
   const themeLabel = document.querySelector("[data-theme-label]");
 
@@ -7,7 +8,9 @@
     if (!themeToggle || !themeLabel) return;
     const dark = root.getAttribute("data-theme") === "dark";
     themeToggle.setAttribute("aria-pressed", String(dark));
-    themeLabel.textContent = dark ? "Activer le mode clair" : "Activer le mode sombre";
+    themeLabel.textContent = dark
+      ? (isEnglish ? "Switch to light mode" : "Activer le mode clair")
+      : (isEnglish ? "Switch to dark mode" : "Activer le mode sombre");
   };
 
   const setCommentsTheme = (theme) => {
@@ -52,6 +55,18 @@
   const list = document.querySelector("[data-article-list]");
   if (!panel || !list) return;
 
+  const lang = panel.dataset.language === "en" ? "en" : "fr";
+  const locale = lang === "en" ? "en-GB" : "fr-FR";
+  const messages = lang === "en" ? {
+    unavailable: "Search is temporarily unavailable.",
+    noResults: "No articles match your search.",
+    found: (count) => `${count} article${count === 1 ? "" : "s"} found`
+  } : {
+    unavailable: "La recherche est momentanément indisponible.",
+    noResults: "Aucun article ne correspond à votre recherche.",
+    found: (count) => `${count} article${count > 1 ? "s" : ""} trouvé${count > 1 ? "s" : ""}`
+  };
+
   const input = panel.querySelector("[data-search-input]");
   const status = panel.querySelector("[data-search-status]");
   const buttons = Array.from(panel.querySelectorAll("[data-category]"));
@@ -75,7 +90,7 @@
     "'": "&#039;"
   })[character]);
 
-  const formatDate = (value) => new Intl.DateTimeFormat("fr-FR", {
+  const formatDate = (value) => new Intl.DateTimeFormat(locale, {
     day: "numeric",
     month: "long",
     year: "numeric"
@@ -84,7 +99,7 @@
   const cardTemplate = (item) => {
     const tags = (item.tags || []).map((tag) => `<li><a href="${escapeHtml(tag.url)}">#${escapeHtml(tag.title)}</a></li>`).join("");
     const tagList = tags ? `<ul class="tag-list" aria-label="Tags">${tags}</ul>` : "";
-    return `<article class="post-row"><time class="post-date" datetime="${escapeHtml(item.date)}">${formatDate(item.date)}</time><div class="post-main"><h3 class="post-title"><a href="${escapeHtml(item.url)}">${escapeHtml(item.title)}</a></h3><p class="post-summary">${escapeHtml(item.description)}</p>${tagList}</div></article>`;
+    return `<article class="post-row"><time class="post-date" datetime="${escapeHtml(item.date)}">${formatDate(item.date)}</time><div class="post-main"><h3 class="post-title"><a href="${escapeHtml(item.url)}">${escapeHtml(item.title)}</a></h3>${tagList}</div></article>`;
   };
 
   const loadArticles = () => {
@@ -100,7 +115,7 @@
         })
         .catch((error) => {
           loading = null;
-          status.textContent = "La recherche est momentanément indisponible.";
+          status.textContent = messages.unavailable;
           throw error;
         });
     }
@@ -128,9 +143,8 @@
       const content = normalize([item.title, item.description, item.content, categories.join(" "), tags.join(" ")].join(" "));
       return categoryMatch && (!query || content.includes(query));
     });
-    const plural = matches.length > 1 ? "s" : "";
-    status.textContent = `${matches.length} article${plural} trouvé${plural}`;
-    list.innerHTML = matches.length ? matches.map(cardTemplate).join("") : '<p class="empty-state">Aucun article ne correspond à votre recherche.</p>';
+    status.textContent = messages.found(matches.length);
+    list.innerHTML = matches.length ? matches.map(cardTemplate).join("") : `<p class="empty-state">${messages.noResults}</p>`;
   };
 
   input.addEventListener("input", () => {

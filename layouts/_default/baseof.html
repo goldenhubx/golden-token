@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="fr" data-theme="light">
+<html lang="{{ site.Language.Lang | default "fr" }}" data-theme="light">
   <head>
     {{ partial "head.html" . }}
   </head>
   <body>
-    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <a class="skip-link" href="#contenu">{{ i18n "skip_to_content" }}</a>
     {{ partial "header.html" . }}
     <main id="contenu">
       {{ block "main" . }}{{ end }}

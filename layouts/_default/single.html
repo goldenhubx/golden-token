@@ -2,17 +2,17 @@
   {{ if eq .Type "articles" }}
     <article class="article">
       <header class="article-header container">
-        <nav class="breadcrumb" aria-label="Fil d’Ariane">
-          <a href="{{ site.Home.RelPermalink }}">Accueil</a>
+        <nav class="breadcrumb" aria-label="{{ i18n "breadcrumb" }}">
+          <a href="{{ site.Home.RelPermalink }}">{{ i18n "home" }}</a>
           <span aria-hidden="true">/</span>
-          <a href="{{ "articles/" | relURL }}">Articles</a>
+          {{ with site.GetPage "/articles" }}<a href="{{ .RelPermalink }}">{{ i18n "articles" }}</a>{{ end }}
         </nav>
         <h1>{{ .Title }}</h1>
         {{ with .Description }}<p class="article-lead">{{ . }}</p>{{ end }}
         <div class="article-meta">
-          <span>Par <strong>{{ .Params.author | default site.Params.author }}</strong></span>
+          <span>{{ i18n "by" }} <strong>{{ .Params.author | default site.Params.author }}</strong></span>
           <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date-fr.html" .Date }}</time>
-          <span>{{ .ReadingTime }} min de lecture</span>
+          <span>{{ .ReadingTime }} {{ i18n "min_read" }}</span>
         </div>
       </header>
       {{ with .Params.image }}
@@ -27,10 +27,10 @@
       </div>
       <footer class="article-footer container">
         {{ with .Params.source }}
-          <p class="source-line"><span>Source :</span> <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label | default "Consulter la source" }} <span aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a></p>
+          <p class="source-line"><span>{{ i18n "source" }} :</span> <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label | default "Source" }} <span aria-hidden="true">↗</span><span class="sr-only"> ({{ if eq site.Language.Lang "en" }}new tab{{ else }}nouvel onglet{{ end }})</span></a></p>
         {{ end }}
         {{ with .GetTerms "tags" }}
-          <ul class="tag-list" aria-label="Tags de l’article">
+          <ul class="tag-list" aria-label="{{ i18n "tags_article" }}">
             {{ range . }}<li><a href="{{ .RelPermalink }}">#{{ .Title }}</a></li>{{ end }}
           </ul>
         {{ end }}

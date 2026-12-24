@@ -1,0 +1,104 @@
+- id: month_January
+  translation: "January"
+- id: month_February
+  translation: "February"
+- id: month_March
+  translation: "March"
+- id: month_April
+  translation: "April"
+- id: month_May
+  translation: "May"
+- id: month_June
+  translation: "June"
+- id: month_July
+  translation: "July"
+- id: month_August
+  translation: "August"
+- id: month_September
+  translation: "September"
+- id: month_October
+  translation: "October"
+- id: month_November
+  translation: "November"
+- id: month_December
+  translation: "December"
+- id: skip_to_content
+  translation: "Skip to content"
+- id: navigation_main
+  translation: "Main navigation"
+- id: articles
+  translation: "Articles"
+- id: about
+  translation: "About"
+- id: tags
+  translation: "Tags"
+- id: all_articles
+  translation: "All articles"
+- id: search_articles
+  translation: "Search articles"
+- id: search_placeholder
+  translation: "A topic, technology, news…"
+- id: filter_by_category
+  translation: "Filter by category"
+- id: all
+  translation: "All"
+- id: category_ia
+  translation: "AI"
+- id: category_data
+  translation: "Data"
+- id: previous
+  translation: "previous"
+- id: next
+  translation: "next"
+- id: pagination_articles
+  translation: "Article pagination"
+- id: home
+  translation: "Home"
+- id: by
+  translation: "By"
+- id: min_read
+  translation: "min read"
+- id: source
+  translation: "Source"
+- id: tags_article
+  translation: "Article tags"
+- id: comments
+  translation: "Comments"
+- id: discussion
+  translation: "Discussion"
+- id: comments_utterances
+  translation: "Comments are provided by Utterances, without a dedicated database or backend."
+- id: page_not_found
+  translation: "Page not found"
+- id: not_found_message
+  translation: "The content you are looking for cannot be found."
+- id: back_home
+  translation: "Back to home"
+- id: browse_by_tag
+  translation: "Browse articles by tag."
+- id: browse_by_category
+  translation: "Browse articles by category."
+- id: articles_related
+  translation: "Articles related to"
+- id: no_articles_category
+  translation: "No articles in this category."
+- id: no_articles_published
+  translation: "No articles published yet."
+- id: first_articles_soon
+  translation: "The first articles are coming soon."
+- id: noscript_search
+  translation: "Interactive search requires JavaScript. You can browse all articles from the articles page."
+- id: language
+  translation: "Language"
+- id: social_networks
+  translation: "Social networks"
+- id: links
+  translation: "Links"
+- id: breadcrumb
+  translation: "Breadcrumb"
+- id: article_list
+  translation: "Article list"
+- id: dark_mode
+  translation: "Switch to dark mode"
+- id: light_mode
+  translation: "Switch to light mode"

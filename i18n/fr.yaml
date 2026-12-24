@@ -22,3 +22,83 @@
   translation: "novembre"
 - id: month_December
   translation: "décembre"
+- id: skip_to_content
+  translation: "Aller au contenu"
+- id: navigation_main
+  translation: "Navigation principale"
+- id: articles
+  translation: "Articles"
+- id: about
+  translation: "À propos"
+- id: tags
+  translation: "Tags"
+- id: all_articles
+  translation: "Tous les articles"
+- id: search_articles
+  translation: "Rechercher dans les articles"
+- id: search_placeholder
+  translation: "Un sujet, une technologie, une actualité…"
+- id: filter_by_category
+  translation: "Filtrer par catégorie"
+- id: all
+  translation: "Tous"
+- id: category_ia
+  translation: "IA"
+- id: category_data
+  translation: "Data"
+- id: previous
+  translation: "précédent"
+- id: next
+  translation: "suivant"
+- id: pagination_articles
+  translation: "Pagination des articles"
+- id: home
+  translation: "Accueil"
+- id: by
+  translation: "Par"
+- id: min_read
+  translation: "min de lecture"
+- id: source
+  translation: "Source"
+- id: tags_article
+  translation: "Tags de l’article"
+- id: comments
+  translation: "Commentaires"
+- id: discussion
+  translation: "Discussion"
+- id: comments_utterances
+  translation: "Les commentaires sont fournis par Utterances, sans base de données ni backend dédié."
+- id: page_not_found
+  translation: "Page introuvable"
+- id: not_found_message
+  translation: "Le contenu que vous cherchez est introuvable."
+- id: back_home
+  translation: "Retour à l’accueil"
+- id: browse_by_tag
+  translation: "Explorez les articles par tag."
+- id: browse_by_category
+  translation: "Explorez les articles par catégorie."
+- id: articles_related
+  translation: "Articles associés à"
+- id: no_articles_category
+  translation: "Aucun article dans cette catégorie."
+- id: no_articles_published
+  translation: "Aucun article publié pour le moment."
+- id: first_articles_soon
+  translation: "Les premiers articles arrivent prochainement."
+- id: noscript_search
+  translation: "La recherche interactive nécessite JavaScript. Vous pouvez parcourir tous les articles depuis la page des articles."
+- id: language
+  translation: "Langue"
+- id: social_networks
+  translation: "Réseaux sociaux"
+- id: links
+  translation: "Liens"
+- id: breadcrumb
+  translation: "Fil d’Ariane"
+- id: article_list
+  translation: "Liste des articles"
+- id: dark_mode
+  translation: "Activer le mode sombre"
+- id: light_mode
+  translation: "Activer le mode clair"

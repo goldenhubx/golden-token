@@ -1,6 +1,6 @@
 baseURL = "https://goldenhubx.github.io/golden-token/"
-locale = "fr-FR"
 defaultContentLanguage = "fr"
+defaultContentLanguageInSubdir = false
 title = "Golden Token"
 summaryLength = 35
 enableRobotsTXT = true
@@ -10,8 +10,6 @@ timeZone = "Europe/Paris"
 copyright = "Golden Token"
 
 [params]
-  description = "Actualités et décryptages exigeants sur l’intelligence artificielle, la data et les usages qui transforment nos organisations."
-  bio = "Actualités et décryptages sur l’intelligence artificielle et la data."
   author = "Golden Token"
   avatar = "images/golden.jpg"
   defaultImage = "images/og-cover.png"
@@ -20,6 +18,26 @@ copyright = "Golden Token"
   linkedin = "https://www.linkedin.com/in/arthurparmentier99/"
   commentsEnabled = false
   utterancesRepo = "goldenhubx/golden-token"
+
+[languages]
+  [languages.fr]
+    label = "Français"
+    contentDir = "content/fr"
+    locale = "fr-FR"
+    weight = 1
+    title = "Golden Token"
+    [languages.fr.params]
+      description = "Actualités et décryptages exigeants sur l’intelligence artificielle, la data et les usages qui transforment nos organisations."
+      bio = "Actualités et décryptages sur l’intelligence artificielle et la data."
+  [languages.en]
+    label = "English"
+    contentDir = "content/en"
+    locale = "en-GB"
+    weight = 2
+    title = "Golden Token"
+    [languages.en.params]
+      description = "News and in-depth analysis of artificial intelligence, data and the technologies transforming organisations."
+      bio = "News and in-depth analysis of artificial intelligence and data."
 
 [taxonomies]
   category = "categories"
