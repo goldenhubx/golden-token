@@ -56,7 +56,7 @@
   if (!panel || !list) return;
 
   const lang = panel.dataset.language === "en" ? "en" : "fr";
-  const locale = lang === "en" ? "en-US" : "fr-FR";
+  const locale = lang === "en" ? "en-GB" : "fr-FR";
   const messages = lang === "en" ? {
     unavailable: "Search is temporarily unavailable.",
     noResults: "No articles match your search.",

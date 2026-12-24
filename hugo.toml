@@ -32,7 +32,7 @@ copyright = "Golden Token"
   [languages.en]
     label = "English"
     contentDir = "content/en"
-    locale = "en-US"
+    locale = "en-GB"
     weight = 2
     title = "Golden Token"
     [languages.en.params]

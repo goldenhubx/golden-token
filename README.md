@@ -152,7 +152,7 @@ Pour une image insérée dans le texte, placez le fichier dans `static/images/` 
 
 ## Multilingue FR/EN
 
-Le français est servi à la racine et l’anglais sous `/en/`. Le sélecteur de langue utilise les traductions Hugo lorsqu’elles existent et renvoie vers l’autre accueil sinon. Pour qu’un article soit reconnu comme une traduction, donnez-lui le même nom de fichier dans `content/fr/articles/` et `content/en/articles/`.
+Le français est servi à la racine et l’anglais britannique (`en-GB`) sous `/en/`. Le sélecteur de langue utilise les traductions Hugo lorsqu’elles existent et renvoie vers l’autre accueil sinon. Pour qu’un article soit reconnu comme une traduction, donnez-lui le même nom de fichier dans `content/fr/articles/` et `content/en/articles/`.
 
 Les libellés de l’interface sont définis dans `i18n/fr.yaml` et `i18n/en.yaml`. Les indices de recherche sont séparés : `/index.json` pour le français et `/en/index.json` pour l’anglais.
 

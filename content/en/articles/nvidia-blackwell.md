@@ -1,6 +1,6 @@
 ---
 title: "NVIDIA Blackwell: decoding the new AI infrastructure"
-description: "Behind the Blackwell announcement is a transformation of compute, memory and energy efficiency in data centers."
+description: "Behind the Blackwell announcement is a transformation of compute, memory and energy efficiency in data centres."
 date: 2024-03-18
 lastmod: 2024-03-18
 author: "Golden Token"
@@ -16,7 +16,7 @@ draft: false
 
 NVIDIA’s Blackwell architecture was presented as a new step for training and inference in artificial intelligence. Beyond the announced compute power, the issue is global: connecting processors, memory and networks so data moves more efficiently.
 
-## Memory at the center of the system
+## Memory at the centre of the system
 
 Large models are often limited by the amount of data that must move, and by how quickly it moves. Modern architectures therefore try to reduce bottlenecks between components.
 

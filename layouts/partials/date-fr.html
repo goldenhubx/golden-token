@@ -1,7 +1,3 @@
 {{ $key := printf "month_%s" (.Format "January") }}
 {{ $month := i18n $key }}
-{{ if eq site.Language.Lang "en" }}
-  {{ return printf "%s %s, %s" $month (.Format "2") (.Format "2006") }}
-{{ else }}
-  {{ return printf "%s %s %s" (.Format "2") $month (.Format "2006") }}
-{{ end }}
+{{ return printf "%s %s %s" (.Format "2") $month (.Format "2006") }}

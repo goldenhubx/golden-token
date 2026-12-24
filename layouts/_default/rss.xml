@@ -8,7 +8,7 @@
     <title>{{ site.Title | htmlEscape }}</title>
     <link>{{ site.Home.Permalink }}</link>
     <description>{{ site.Params.description | htmlEscape }}</description>
-    <language>{{ if eq site.Language.Lang "en" }}en-US{{ else }}fr-FR{{ end }}</language>
+    <language>{{ if eq site.Language.Lang "en" }}en-GB{{ else }}fr-FR{{ end }}</language>
     {{ with first 1 $pages.ByDate.Reverse }}
       {{ $latest := index . 0 }}
       <lastBuildDate>{{ $latest.Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
