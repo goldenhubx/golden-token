@@ -80,6 +80,7 @@ Blog statique d’actualités et de décryptages sur l’intelligence artificiel
 │       ├── golden.jpg
 │       ├── og-cover.png
 │       └── snowflake.svg
+├── scripts/check_translations.py
 ├── .gitignore
 ├── hugo.toml
 └── README.md
@@ -121,7 +122,7 @@ La publication passe par une pull request GitHub. Cette méthode conserve l’hi
 2. Copiez un fichier exemple de `content/fr/articles/` vers `content/fr/articles/nouvel-article.md`, puis créez la version anglaise dans `content/en/articles/nouvel-article.md`.
 3. Renseignez le front matter et le contenu Markdown.
 4. Ajoutez vos visuels dans `static/images/`.
-5. Testez avec `hugo server`, puis `hugo --minify`.
+5. Testez avec `hugo server`, `hugo --minify` et `python3 scripts/check_translations.py`.
 6. Committez, poussez la branche et ouvrez une pull request.
 7. Après la fusion sur `main`, le workflow Pages déploie automatiquement le site.
 
@@ -155,6 +156,8 @@ Pour une image insérée dans le texte, placez le fichier dans `static/images/` 
 Le français est servi à la racine et l’anglais britannique (`en-GB`) sous `/en/`. Le sélecteur de langue utilise les traductions Hugo lorsqu’elles existent et renvoie vers l’autre accueil sinon. Pour qu’un article soit reconnu comme une traduction, donnez-lui le même nom de fichier dans `content/fr/articles/` et `content/en/articles/`.
 
 Les libellés de l’interface sont définis dans `i18n/fr.yaml` et `i18n/en.yaml`. Les indices de recherche sont séparés : `/index.json` pour le français et `/en/index.json` pour l’anglais.
+
+Le script `scripts/check_translations.py` vérifie que chaque page Markdown française a une version anglaise et inversement. Il est exécuté localement avec `python3 scripts/check_translations.py`, ainsi que dans les workflows CI et Pages.
 
 ## Recherche, tags et catégories
 
@@ -210,6 +213,7 @@ Dans le dépôt GitHub :
 Le workflow `.github/workflows/pages.yml` utilise :
 
 - `peaceiris/actions-hugo@v3` avec `hugo-version: latest` ;
+- `python3 scripts/check_translations.py` ;
 - `hugo --minify` ;
 - `actions/upload-pages-artifact` avec `public/` ;
 - `actions/deploy-pages`.
