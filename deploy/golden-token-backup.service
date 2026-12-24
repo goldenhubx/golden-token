@@ -1,0 +1,8 @@
+[Unit]
+Description=Sauvegarde SQLite Golden Token
+
+[Service]
+Type=oneshot
+User=golden-token
+Group=golden-token
+ExecStart=/usr/local/sbin/golden-token-backup
