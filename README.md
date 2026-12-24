@@ -80,6 +80,7 @@ Blog statique d’actualités et de décryptages sur l’intelligence artificiel
 │       ├── golden.jpg
 │       ├── og-cover.png
 │       └── snowflake.svg
+├── CONTRIBUTING.md
 ├── scripts/check_translations.py
 ├── .gitignore
 ├── hugo.toml
@@ -116,7 +117,7 @@ hugo --minify --panicOnWarning
 
 ## Publier un article
 
-La publication passe par une pull request GitHub. Cette méthode conserve l’historique des changements et ne nécessite aucun service d’administration.
+La publication passe par une pull request GitHub. Cette méthode conserve l’historique des changements et ne nécessite aucun service d’administration. La checklist complète est disponible dans [CONTRIBUTING.md](CONTRIBUTING.md).
 
 1. Créez une branche depuis `main`.
 2. Copiez un fichier exemple de `content/fr/articles/` vers `content/fr/articles/nouvel-article.md`, puis créez la version anglaise dans `content/en/articles/nouvel-article.md`.
