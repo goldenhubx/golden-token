@@ -1,0 +1,41 @@
+baseURL = "https://goldenhubx.github.io/golden-token/"
+locale = "fr-FR"
+defaultContentLanguage = "fr"
+title = "Golden Token"
+summaryLength = 35
+enableRobotsTXT = true
+enableGitInfo = false
+disableHugoGeneratorInject = true
+timeZone = "Europe/Paris"
+copyright = "Golden Token"
+
+[params]
+  description = "Actualités et décryptages exigeants sur l’intelligence artificielle, la data et les usages qui transforment nos organisations."
+  author = "Golden Token"
+  defaultImage = "images/og-cover.png"
+  commentsEnabled = false
+  utterancesRepo = "goldenhubx/golden-token"
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+  page = ["HTML"]
+
+[pagination]
+  pagerSize = 6
+
+[sitemap]
+  changeFreq = "weekly"
+  priority = 0.5
+  filename = "sitemap.xml"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions]
+      typographer = true

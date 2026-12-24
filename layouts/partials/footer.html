@@ -1,0 +1,21 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand brand-footer" href="{{ site.Home.RelPermalink }}">
+        <span class="brand-mark" aria-hidden="true">GT</span>
+        <span class="brand-name">{{ site.Title }}</span>
+      </a>
+      <p>{{ site.Params.description }}</p>
+    </div>
+    <nav class="footer-nav" aria-label="Navigation de pied de page">
+      <a href="{{ "articles/" | relURL }}">Tous les articles</a>
+      <a href="{{ "categories/ia/" | relURL }}">Intelligence artificielle</a>
+      <a href="{{ "categories/data/" | relURL }}">Data</a>
+      <a href="{{ "index.xml" | relURL }}">Flux RSS</a>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {{ now.Format "2006" }} {{ site.Title }}</p>
+    <p>Statique par conception · Hugo · GitHub Pages</p>
+  </div>
+</footer>

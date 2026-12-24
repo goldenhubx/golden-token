@@ -1,0 +1,17 @@
+{{ define "main" }}
+  <section class="page-hero container">
+    <p class="eyebrow">Explorer</p>
+    <h1>{{ .Title }}</h1>
+    <p>Choisissez un angle de lecture.</p>
+  </section>
+  <section class="container section">
+    <div class="category-directory">
+      {{ range .Pages.ByTitle }}
+        <a href="{{ .RelPermalink }}">
+          <span>{{ .Title }}</span>
+          <span>{{ len .Pages }} article{{ if ne (len .Pages) 1 }}s{{ end }}</span>
+        </a>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

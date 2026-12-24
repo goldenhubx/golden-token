@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="65%">
+      <stop offset="0" stop-color="#3a3120"/>
+      <stop offset="0.55" stop-color="#1c1a16"/>
+      <stop offset="1" stop-color="#0e0e0c"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0d49a"/>
+      <stop offset="1" stop-color="#9a712a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <g stroke="#dfbd78" stroke-width="1" opacity="0.18">
+    <path d="M0 150h1600M0 300h1600M0 450h1600M0 600h1600M0 750h1600"/>
+    <path d="M200 0v900M400 0v900M600 0v900M800 0v900M1000 0v900M1200 0v900M1400 0v900"/>
+  </g>
+  <rect x="480" y="210" width="640" height="480" rx="54" fill="#12120f" stroke="url(#gold)" stroke-width="4"/>
+  <rect x="570" y="300" width="460" height="300" rx="28" fill="none" stroke="#dfbd78" stroke-width="2" opacity="0.75"/>
+  <rect x="680" y="390" width="240" height="120" rx="18" fill="url(#gold)"/>
+  <g stroke="#dfbd78" stroke-width="8" stroke-linecap="round">
+    <path d="M540 210V120M640 210V120M740 210V120M840 210V120M940 210V120M1040 210V120"/>
+    <path d="M540 690v90M640 690v90M740 690v90M840 690v90M940 690v90M1040 690v90"/>
+    <path d="M480 300H350M480 420H350M480 540H350M480 660H350"/>
+    <path d="M1120 300h130M1120 420h130M1120 540h130M1120 660h130"/>
+  </g>
+  <circle cx="1290" cy="160" r="70" fill="#dfbd78" opacity="0.9"/>
+  <circle cx="250" cy="720" r="110" fill="none" stroke="#dfbd78" stroke-width="2" opacity="0.5"/>
+</svg>
