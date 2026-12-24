@@ -4,7 +4,11 @@
 <article class="post-row">
   <time class="post-date" datetime="{{ $page.Date.Format "2006-01-02" }}">{{ partial "date-fr.html" $page.Date }}</time>
   <div class="post-main">
-    <{{ $heading }} class="post-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></{{ $heading }}>
+    {{ if eq $heading "h2" }}
+      <h2 class="post-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>
+    {{ else }}
+      <h3 class="post-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
+    {{ end }}
     <p class="post-summary">{{ $description | plainify | truncate 160 }}</p>
     {{ with $page.GetTerms "tags" }}
       <ul class="tag-list" aria-label="Tags">
