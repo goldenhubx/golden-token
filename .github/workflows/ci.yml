@@ -17,5 +17,7 @@ jobs:
         with:
           hugo-version: latest
           extended: true
+      - name: Check translations
+        run: python3 scripts/check_translations.py
       - name: Build the static site
         run: hugo --minify
