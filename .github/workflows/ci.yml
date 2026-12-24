@@ -1,20 +1,19 @@
 name: CI
 
 on:
-  push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
-  check:
+  hugo:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v4
+      - uses: peaceiris/actions-hugo@v3
         with:
-          ref: refs/heads/${{ github.head_ref || github.ref_name }}
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-      - uses: Swatinem/rust-cache@v2
-      - run: cargo fmt --all -- --check
-      - run: cargo clippy --all-targets -- -D warnings
-      - run: cargo test
+          hugo-version: latest
+          extended: true
+      - name: Build the static site
+        run: hugo --minify

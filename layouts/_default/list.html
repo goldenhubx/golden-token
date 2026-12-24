@@ -1,0 +1,19 @@
+{{ define "main" }}
+  <section class="page-hero container">
+    <p class="eyebrow">{{ .Section | default site.Title }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  </section>
+  <section class="container section" aria-label="Liste des articles">
+    {{ if .Pages }}
+      <div class="article-grid">
+        {{ range .Paginator.Pages }}
+          {{ partial "article-card.html" (dict "page" . "heading" "h2") }}
+        {{ end }}
+      </div>
+      {{ partial "pagination.html" . }}
+    {{ else }}
+      <p class="empty-state">Aucun article publié pour le moment.</p>
+    {{ end }}
+  </section>
+{{ end }}
