@@ -1,5 +1,9 @@
 {{- $articles := slice -}}
 {{- range (where site.RegularPages "Type" "articles").ByDate.Reverse -}}
-  {{- $articles = $articles | append (dict "title" .Title "url" .RelPermalink "date" (.Date.Format "2006-01-02") "categories" (.Params.categories | default (slice)) "description" (.Description | default .Summary | plainify) "content" .Plain "image" (.Params.image | default "") "readingTime" .ReadingTime) -}}
+  {{- $tags := slice -}}
+  {{- range .GetTerms "tags" -}}
+    {{- $tags = $tags | append (dict "title" .Title "url" .RelPermalink) -}}
+  {{- end -}}
+  {{- $articles = $articles | append (dict "title" .Title "url" .RelPermalink "date" (.Date.Format "2006-01-02") "categories" (.Params.categories | default (slice)) "tags" $tags "description" (.Description | default .Summary | plainify) "content" .Plain "image" (.Params.image | default "") "readingTime" .ReadingTime) -}}
 {{- end -}}
 {{- dict "articles" $articles | jsonify -}}

@@ -11,8 +11,13 @@ copyright = "Golden Token"
 
 [params]
   description = "Actualités et décryptages exigeants sur l’intelligence artificielle, la data et les usages qui transforment nos organisations."
+  bio = "Actualités et décryptages sur l’intelligence artificielle et la data."
   author = "Golden Token"
+  avatar = "images/golden.jpg"
   defaultImage = "images/og-cover.png"
+  github = "https://github.com/goldenhubx"
+  x = "https://x.com/goldenhub_x"
+  linkedin = "https://www.linkedin.com/in/arthurparmentier99/"
   commentsEnabled = false
   utterancesRepo = "goldenhubx/golden-token"
 
@@ -26,7 +31,7 @@ copyright = "Golden Token"
   page = ["HTML"]
 
 [pagination]
-  pagerSize = 6
+  pagerSize = 3
 
 [sitemap]
   changeFreq = "weekly"

@@ -5,7 +5,7 @@ Blog statique d’actualités et de décryptages sur l’intelligence artificiel
 ## Architecture
 
 - Hugo génère des pages HTML à partir de Markdown.
-- Le thème est une adaptation sur mesure inspirée de Paper, sans dépendance de thème externe.
+- Le thème est une adaptation minimaliste inspirée de Paper, avec la police IBM Plex Mono et sans dépendance de thème externe.
 - GitHub Pages héberge le site en HTTPS.
 - GitHub Actions construit et déploie à chaque push sur `main`, ainsi que via `workflow_dispatch`.
 - La recherche, les filtres et le mode sombre utilisent du JavaScript vanilla, sans framework.
@@ -29,6 +29,7 @@ Blog statique d’actualités et de décryptages sur l’intelligence artificiel
 │   │   ├── nvidia-blackwell.md
 │   │   └── snowflake-streamlit.md
 │   ├── categories/_index.md
+│   ├── tags/_index.md
 │   └── a-propos.md
 ├── i18n/fr.yaml
 ├── layouts/
@@ -51,6 +52,7 @@ Blog statique d’actualités et de décryptages sur l’intelligence artificiel
 │       ├── head.html
 │       ├── header.html
 │       ├── pagination.html
+│       ├── social-links.html
 │       └── structured-data.html
 ├── static/
 │   ├── .nojekyll
@@ -58,6 +60,7 @@ Blog statique d’actualités et de décryptages sur l’intelligence artificiel
 │       ├── ai-act.svg
 │       ├── alphafold.svg
 │       ├── blackwell.svg
+│       ├── golden.jpg
 │       ├── og-cover.png
 │       └── snowflake.svg
 ├── .gitignore
@@ -128,15 +131,21 @@ draft: false
 
 `categories` accepte `IA`, `Data` ou les deux. `draft: true` exclut l’article de la production. `ogImage` est optionnel : sans cette clé, l’image Open Graph par défaut est utilisée. Les URL de sources doivent être absolues et cliquables.
 
-## Recherche et catégories
+Pour une image insérée dans le texte, placez le fichier dans `static/images/` et utilisez `../../images/nom-du-fichier.png` dans le Markdown.
 
-Hugo génère `index.json` avec le titre, l’URL, la date, les catégories, le résumé, le texte et l’image de chaque article. Le script `assets/js/main.js` charge cet index uniquement lorsqu’un visiteur utilise la recherche ou un filtre.
+## Recherche, tags et catégories
 
-La recherche ignore les accents et porte sur les titres, résumés, catégories et contenus. Sans JavaScript, les articles et les pages de catégories restent entièrement accessibles.
+Hugo génère `index.json` avec le titre, l’URL, la date, les catégories, les tags, le résumé, le texte et l’image de chaque article. Le script `assets/js/main.js` charge cet index uniquement lorsqu’un visiteur utilise la recherche ou un filtre.
+
+La recherche ignore les accents et porte sur les titres, résumés, catégories, tags et contenus. La page `/tags/` liste tous les tags avec leur nombre d’articles associés. Sans JavaScript, les articles et les pages de tags restent entièrement accessibles.
 
 ## Mode sombre
 
 Le thème suit la préférence système au premier chargement. Le bouton de l’en-tête permet de choisir clair ou sombre ; le choix est mémorisé dans `localStorage` avec la clé `golden-token-theme`. Les animations sont désactivées lorsque `prefers-reduced-motion` est actif.
+
+## Personnalisation visuelle
+
+La police, l’avatar et les liens sociaux sont configurés dans `hugo.toml` avec les clés `avatar`, `github`, `x` et `linkedin`. L’avatar circulaire est centré sur l’accueil et tourne au survol, sauf si `prefers-reduced-motion` est actif.
 
 ## Commentaires optionnels avec Utterances
 
@@ -164,7 +173,7 @@ Le build produit :
 - des URLs canoniques, meta descriptions, Open Graph et Twitter Cards ;
 - du JSON-LD `WebSite`, `WebPage` et `BlogPosting`.
 
-Les articles affichent leur titre, date, auteur, catégorie, temps de lecture, contenu et lien vers la source originale. Le HTML utilise des titres hiérarchisés, des éléments `article`, `time`, `nav` et une structure sémantique.
+Les articles affichent leur titre, date, auteur, tags, temps de lecture, contenu et lien vers la source originale. Le HTML utilise des titres hiérarchisés, des éléments `article`, `time`, `nav` et une structure sémantique.
 
 ## Déploiement GitHub Pages
 
@@ -208,4 +217,5 @@ Cette URL correspond à un site de projet GitHub Pages. Si vous utilisez un doma
 - Remplacer Utterances par Giscus si les discussions GitHub sont préférables.
 - Auto-héberger les polices pour supprimer les requêtes vers Google Fonts.
 - Fournir des couvertures WebP/AVIF et des images Open Graph spécifiques à chaque article.
+- Ajouter le basculement FR/EN pour les articles et l’interface.
 - Ajouter une page de correction des sources ou un flux de relecture éditoriale.

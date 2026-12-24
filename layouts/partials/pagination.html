@@ -2,13 +2,13 @@
   <nav class="pagination" aria-label="Pagination des articles">
     <div>
       {{ if .Paginator.HasPrev }}
-        <a class="text-link" rel="prev" href="{{ .Paginator.Prev.URL }}"><span aria-hidden="true">←</span> Précédent</a>
+        <a class="page-button" rel="prev" href="{{ .Paginator.Prev.URL }}"><span aria-hidden="true">←</span> précédent</a>
       {{ end }}
     </div>
-    <span>Page {{ .Paginator.PageNumber }} sur {{ .Paginator.TotalPages }}</span>
+    <span class="page-count">{{ .Paginator.PageNumber }} / {{ .Paginator.TotalPages }}</span>
     <div>
       {{ if .Paginator.HasNext }}
-        <a class="text-link" rel="next" href="{{ .Paginator.Next.URL }}">Suivant <span aria-hidden="true">→</span></a>
+        <a class="page-button next" rel="next" href="{{ .Paginator.Next.URL }}">suivant <span aria-hidden="true">→</span></a>
       {{ end }}
     </div>
   </nav>

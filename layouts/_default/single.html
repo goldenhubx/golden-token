@@ -7,11 +7,6 @@
           <span aria-hidden="true">/</span>
           <a href="{{ "articles/" | relURL }}">Articles</a>
         </nav>
-        {{ with .GetTerms "categories" }}
-          <ul class="category-list category-list-large" aria-label="Catégories">
-            {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
-          </ul>
-        {{ end }}
         <h1>{{ .Title }}</h1>
         {{ with .Description }}<p class="article-lead">{{ . }}</p>{{ end }}
         <div class="article-meta">
@@ -21,7 +16,7 @@
         </div>
       </header>
       {{ with .Params.image }}
-        <figure class="article-cover container-wide">
+        <figure class="article-cover container">
           <img src="{{ . | relURL }}" alt="{{ $.Params.imageAlt | default $.Title }}" width="1600" height="900" fetchpriority="high" decoding="async">
         </figure>
       {{ end }}
@@ -29,23 +24,14 @@
         <div class="prose">
           {{ .Content }}
         </div>
-        <aside class="article-aside" aria-label="Informations sur l’article">
-          {{ with .Params.source }}
-            <div class="source-card">
-              <p class="eyebrow">Source originale</p>
-              <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label | default "Consulter la source" }} <span aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a>
-            </div>
-          {{ end }}
-          <div class="source-card">
-            <p class="eyebrow">Publication</p>
-            <p><time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date-fr.html" .Date }}</time></p>
-          </div>
-        </aside>
       </div>
       <footer class="article-footer container">
-        {{ with .GetTerms "categories" }}
-          <ul class="category-list" aria-label="Catégories de l’article">
-            {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+        {{ with .Params.source }}
+          <p class="source-line"><span>Source :</span> <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label | default "Consulter la source" }} <span aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a></p>
+        {{ end }}
+        {{ with .GetTerms "tags" }}
+          <ul class="tag-list" aria-label="Tags de l’article">
+            {{ range . }}<li><a href="{{ .RelPermalink }}">#{{ .Title }}</a></li>{{ end }}
           </ul>
         {{ end }}
         {{ partial "comments.html" . }}
@@ -54,7 +40,6 @@
   {{ else }}
     <article class="page container">
       <header class="page-header">
-        <p class="eyebrow">{{ site.Title }}</p>
         <h1>{{ .Title }}</h1>
         {{ with .Description }}<p class="article-lead">{{ . }}</p>{{ end }}
       </header>

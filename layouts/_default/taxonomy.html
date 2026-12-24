@@ -1,14 +1,13 @@
 {{ define "main" }}
   <section class="page-hero container">
-    <p class="eyebrow">Explorer</p>
     <h1>{{ .Title }}</h1>
-    <p>Choisissez un angle de lecture.</p>
+    <p>Explorez les articles par {{ if eq .Data.Plural "tags" }}tag{{ else }}catégorie{{ end }}.</p>
   </section>
-  <section class="container section">
-    <div class="category-directory">
+  <section class="container articles-section">
+    <div class="tag-directory">
       {{ range .Pages.ByTitle }}
         <a href="{{ .RelPermalink }}">
-          <span>{{ .Title }}</span>
+          <span>{{ if eq $.Data.Plural "tags" }}#{{ end }}{{ .Title }}</span>
           <span>{{ len .Pages }} article{{ if ne (len .Pages) 1 }}s{{ end }}</span>
         </a>
       {{ end }}
