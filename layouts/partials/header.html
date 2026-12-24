@@ -1,24 +1,23 @@
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }}, accueil">
-      <span class="brand-mark" aria-hidden="true">GT</span>
-      <span class="brand-name">{{ site.Title }}</span>
-    </a>
+    <a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
     <nav class="main-nav" aria-label="Navigation principale">
       <a href="{{ "articles/" | relURL }}">Articles</a>
-      <a href="{{ "categories/ia/" | relURL }}">IA</a>
-      <a href="{{ "categories/data/" | relURL }}">Data</a>
       <a href="{{ "a-propos/" | relURL }}">À propos</a>
+      <a href="{{ "tags/" | relURL }}">Tags</a>
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
-      <svg class="icon icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-        <circle cx="12" cy="12" r="4"></circle>
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
-      </svg>
-      <svg class="icon icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
-      </svg>
-      <span class="sr-only" data-theme-label>Activer le mode sombre</span>
-    </button>
+    <div class="header-actions">
+      {{ partial "social-links.html" . }}
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+        </svg>
+        <span class="sr-only" data-theme-label>Activer le mode sombre</span>
+      </button>
+    </div>
   </div>
 </header>

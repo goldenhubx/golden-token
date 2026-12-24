@@ -1,12 +1,11 @@
 {{ define "main" }}
   <section class="page-hero container">
-    <p class="eyebrow">{{ .Section | default site.Title }}</p>
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p>{{ . }}</p>{{ end }}
   </section>
-  <section class="container section" aria-label="Liste des articles">
+  <section class="container articles-section" aria-label="Liste des articles">
     {{ if .Pages }}
-      <div class="article-grid">
+      <div class="post-list">
         {{ range .Paginator.Pages }}
           {{ partial "article-card.html" (dict "page" . "heading" "h2") }}
         {{ end }}

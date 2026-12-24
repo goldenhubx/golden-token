@@ -82,9 +82,9 @@
   }).format(new Date(`${value}T12:00:00`));
 
   const cardTemplate = (item) => {
-    const categories = (item.categories || []).map((category) => `<li><span>${escapeHtml(category)}</span></li>`).join("");
-    const image = item.image ? `<a class="card-image" href="${escapeHtml(item.url)}" tabindex="-1" aria-hidden="true"><img src="${escapeHtml(item.image)}" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>` : "";
-    return `<article class="article-card">${image}<div class="card-body"><div class="card-meta"><ul class="category-list" aria-label="Catégories">${categories}</ul><time datetime="${escapeHtml(item.date)}">${formatDate(item.date)}</time></div><h3 class="card-title"><a href="${escapeHtml(item.url)}">${escapeHtml(item.title)}</a></h3><p>${escapeHtml(item.description)}</p><a class="text-link" href="${escapeHtml(item.url)}" aria-label="Lire ${escapeHtml(item.title)}">Lire l’article <span aria-hidden="true">→</span></a></div></article>`;
+    const tags = (item.tags || []).map((tag) => `<li><a href="${escapeHtml(tag.url)}">#${escapeHtml(tag.title)}</a></li>`).join("");
+    const tagList = tags ? `<ul class="tag-list" aria-label="Tags">${tags}</ul>` : "";
+    return `<article class="post-row"><time class="post-date" datetime="${escapeHtml(item.date)}">${formatDate(item.date)}</time><div class="post-main"><h3 class="post-title"><a href="${escapeHtml(item.url)}">${escapeHtml(item.title)}</a></h3><p class="post-summary">${escapeHtml(item.description)}</p>${tagList}</div></article>`;
   };
 
   const loadArticles = () => {
@@ -123,8 +123,9 @@
     if (currentRequest !== requestId) return;
     const matches = articles.filter((item) => {
       const categories = item.categories || [];
+      const tags = (item.tags || []).map((tag) => tag.title);
       const categoryMatch = activeCategory === "all" || categories.some((category) => normalize(category) === normalize(activeCategory));
-      const content = normalize([item.title, item.description, item.content, categories.join(" ")].join(" "));
+      const content = normalize([item.title, item.description, item.content, categories.join(" "), tags.join(" ")].join(" "));
       return categoryMatch && (!query || content.includes(query));
     });
     const plural = matches.length > 1 ? "s" : "";
