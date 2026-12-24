@@ -1,8 +1,8 @@
 {{ if and (eq .Type "articles") site.Params.commentsEnabled }}
   <section class="comments" aria-labelledby="comments-title">
-    <p class="eyebrow">Discussion</p>
-    <h2 id="comments-title">Commentaires</h2>
-    <p>Les commentaires sont fournis par Utterances, sans base de données ni backend dédié.</p>
+    <p class="eyebrow">{{ i18n "discussion" }}</p>
+    <h2 id="comments-title">{{ i18n "comments" }}</h2>
+    <p>{{ i18n "comments_utterances" }}</p>
     <div data-utterances data-repo="{{ site.Params.utterancesRepo }}"></div>
   </section>
 {{ end }}

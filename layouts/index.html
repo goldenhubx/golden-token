@@ -1,8 +1,9 @@
 {{ define "main" }}
   {{ $articles := (where site.RegularPages "Type" "articles").ByDate.Reverse }}
   {{ $paginator := .Paginate $articles }}
+  {{ $articlesPage := site.GetPage "/articles" }}
   <section class="intro container">
-    <a class="avatar-link" href="{{ "a-propos/" | relURL }}" aria-label="À propos de {{ site.Title }}">
+    <a class="avatar-link" href="{{ with site.GetPage "/a-propos" }}{{ .RelPermalink }}{{ end }}" aria-label="{{ i18n "about" }}">
       <img class="avatar" src="{{ site.Params.avatar | relURL }}" alt="{{ site.Title }}" width="144" height="144" fetchpriority="high" decoding="async">
     </a>
     <h1>{{ site.Title }}</h1>
@@ -11,31 +12,31 @@
 
   <section class="container articles-section" id="articles">
     <div class="section-heading">
-      <h2>Articles</h2>
-      <a class="text-link" href="{{ "articles/" | relURL }}">Tous les articles <span aria-hidden="true">→</span></a>
+      <h2>{{ i18n "articles" }}</h2>
+      {{ with $articlesPage }}<a class="text-link" href="{{ .RelPermalink }}">{{ i18n "all_articles" }} <span aria-hidden="true">→</span></a>{{ end }}
     </div>
-    <div class="search-panel" data-search-panel data-search-index="{{ "index.json" | relURL }}">
+    <div class="search-panel" data-search-panel data-search-index="{{ site.Home.RelPermalink }}index.json" data-language="{{ site.Language.Lang }}">
       <div class="search-field">
-        <label for="article-search">Rechercher dans les articles</label>
-        <input id="article-search" type="search" placeholder="Un sujet, une technologie, une actualité…" autocomplete="off" data-search-input>
+        <label for="article-search">{{ i18n "search_articles" }}</label>
+        <input id="article-search" type="search" placeholder="{{ i18n "search_placeholder" }}" autocomplete="off" data-search-input>
       </div>
-      <div class="filters" role="group" aria-label="Filtrer par catégorie">
-        <button type="button" data-category="all" aria-pressed="true">Tous</button>
-        <button type="button" data-category="IA" aria-pressed="false">IA</button>
-        <button type="button" data-category="Data" aria-pressed="false">Data</button>
+      <div class="filters" role="group" aria-label="{{ i18n "filter_by_category" }}">
+        <button type="button" data-category="all" aria-pressed="true">{{ i18n "all" }}</button>
+        <button type="button" data-category="{{ i18n "category_ia" }}" aria-pressed="false">{{ i18n "category_ia" }}</button>
+        <button type="button" data-category="{{ i18n "category_data" }}" aria-pressed="false">{{ i18n "category_data" }}</button>
       </div>
       <p class="search-status" data-search-status aria-live="polite"></p>
     </div>
     <div class="post-list" data-article-list>
       {{ range $paginator.Pages }}
-        {{ partial "article-card.html" (dict "page" . "heading" "h3") }}
+        {{ partial "article-card.html" (dict "page" . "heading" "h3" "showSummary" false) }}
       {{ else }}
-        <p class="empty-state">Les premiers articles arrivent prochainement.</p>
+        <p class="empty-state">{{ i18n "first_articles_soon" }}</p>
       {{ end }}
     </div>
     {{ partial "pagination.html" . }}
     <noscript>
-      <p class="noscript-note">La recherche interactive nécessite JavaScript. Vous pouvez parcourir tous les articles depuis la page des articles.</p>
+      <p class="noscript-note">{{ i18n "noscript_search" }}</p>
     </noscript>
   </section>
 {{ end }}

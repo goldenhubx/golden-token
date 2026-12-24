@@ -1,0 +1,14 @@
+{{ $currentLang := site.Language.Lang }}
+<nav class="language-switcher" aria-label="{{ i18n "language" }}">
+  <a href="{{ .RelPermalink }}" hreflang="{{ $currentLang }}" lang="{{ $currentLang }}" aria-current="page">{{ site.Language.Label | default $currentLang }}</a>
+  {{ range .Translations }}
+    <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label | default .Language.Lang }}</a>
+  {{ end }}
+  {{ if not .Translations }}
+    {{ range hugo.Sites }}
+      {{ if ne .Language.Lang $currentLang }}
+        <a href="{{ .Home.RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label | default .Language.Lang }}</a>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+</nav>

@@ -3,7 +3,7 @@
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p>{{ . }}</p>{{ end }}
   </section>
-  <section class="container articles-section" aria-label="Liste des articles">
+  <section class="container articles-section" aria-label="{{ i18n "article_list" }}">
     {{ if .Pages }}
       <div class="post-list">
         {{ range .Paginator.Pages }}
@@ -12,7 +12,7 @@
       </div>
       {{ partial "pagination.html" . }}
     {{ else }}
-      <p class="empty-state">Aucun article publié pour le moment.</p>
+      <p class="empty-state">{{ i18n "no_articles_published" }}</p>
     {{ end }}
   </section>
 {{ end }}

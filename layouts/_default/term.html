@@ -1,9 +1,9 @@
 {{ define "main" }}
   <section class="page-hero container">
     <h1>{{ .Title }}</h1>
-    <p>Articles associés à {{ .Title }}.</p>
+    <p>{{ i18n "articles_related" }} {{ .Title }}.</p>
   </section>
-  <section class="container articles-section" aria-label="Articles de {{ .Title }}">
+  <section class="container articles-section" aria-label="{{ i18n "articles" }} — {{ .Title }}">
     {{ if .Pages }}
       <div class="post-list">
         {{ range .Paginator.Pages }}
@@ -12,7 +12,7 @@
       </div>
       {{ partial "pagination.html" . }}
     {{ else }}
-      <p class="empty-state">Aucun article dans cette catégorie.</p>
+      <p class="empty-state">{{ i18n "no_articles_category" }}</p>
     {{ end }}
   </section>
 {{ end }}

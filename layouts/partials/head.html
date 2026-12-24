@@ -23,8 +23,12 @@
 <meta name="author" content="{{ site.Params.author }}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="{{ .Permalink }}">
-<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "index.xml" | absURL }}">
-<meta property="og:locale" content="fr_FR">
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ site.Home.Permalink }}index.xml">
+{{ $ogLocale := "fr_FR" }}
+{{ if eq site.Language.Lang "en" }}
+  {{ $ogLocale = "en_US" }}
+{{ end }}
+<meta property="og:locale" content="{{ $ogLocale }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:type" content="{{ $type }}">
 <meta property="og:title" content="{{ $title }}">

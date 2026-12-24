@@ -1,8 +1,8 @@
 {{ define "main" }}
   <section class="container error-page">
     <p class="eyebrow">404</p>
-    <h1>Page introuvable</h1>
-    <p>Le contenu que vous cherchez est introuvable.</p>
-    <a class="text-link" href="{{ site.Home.RelPermalink }}"><span aria-hidden="true">←</span> Retour à l’accueil</a>
+    <h1>{{ i18n "page_not_found" }}</h1>
+    <p>{{ i18n "not_found_message" }}</p>
+    <a class="text-link" href="{{ site.Home.RelPermalink }}"><span aria-hidden="true">←</span> {{ i18n "back_home" }}</a>
   </section>
 {{ end }}

@@ -1,6 +1,8 @@
 {{ $page := .page }}
 {{ $heading := .heading | default "h3" }}
 {{ $description := $page.Description | default $page.Summary }}
+{{ $showSummary := true }}
+{{ if isset . "showSummary" }}{{ $showSummary = .showSummary }}{{ end }}
 <article class="post-row">
   <time class="post-date" datetime="{{ $page.Date.Format "2006-01-02" }}">{{ partial "date-fr.html" $page.Date }}</time>
   <div class="post-main">
@@ -9,9 +11,9 @@
     {{ else }}
       <h3 class="post-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
     {{ end }}
-    <p class="post-summary">{{ $description | plainify | truncate 160 }}</p>
+    {{ if $showSummary }}<p class="post-summary">{{ $description | plainify | truncate 160 }}</p>{{ end }}
     {{ with $page.GetTerms "tags" }}
-      <ul class="tag-list" aria-label="Tags">
+      <ul class="tag-list" aria-label="{{ i18n "tags" }}">
         {{ range . }}<li><a href="{{ .RelPermalink }}">#{{ .Title }}</a></li>{{ end }}
       </ul>
     {{ end }}

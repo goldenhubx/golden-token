@@ -1,8 +1,8 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <p>© {{ now.Format "2006" }} {{ site.Title }}</p>
-    <nav class="footer-nav" aria-label="Liens">
-      <a href="{{ "index.xml" | relURL }}">rss</a>
+    <nav class="footer-nav" aria-label="{{ i18n "links" }}">
+      <a href="{{ site.Home.RelPermalink }}index.xml">rss</a>
       {{ with site.Params.github }}<a href="{{ . }}" target="_blank" rel="me noopener">github</a>{{ end }}
       {{ with site.Params.x }}<a href="{{ . }}" target="_blank" rel="me noopener">x</a>{{ end }}
       {{ with site.Params.linkedin }}<a href="{{ . }}" target="_blank" rel="me noopener">linkedin</a>{{ end }}

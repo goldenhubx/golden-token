@@ -5,6 +5,7 @@ Blog statique d’actualités et de décryptages sur l’intelligence artificiel
 ## Architecture
 
 - Hugo génère des pages HTML à partir de Markdown.
+- Le site est multilingue : le français est à la racine et l’anglais sous `/en/`.
 - Le thème est une adaptation minimaliste inspirée de Paper, avec la police IBM Plex Mono et sans dépendance de thème externe.
 - GitHub Pages héberge le site en HTTPS.
 - GitHub Actions construit et déploie à chaque push sur `main`, ainsi que via `workflow_dispatch`.
@@ -22,16 +23,31 @@ Blog statique d’actualités et de décryptages sur l’intelligence artificiel
 │   ├── css/main.css
 │   └── js/main.js
 ├── content/
-│   ├── articles/
+│   ├── fr/
 │   │   ├── _index.md
-│   │   ├── alphafold-3.md
-│   │   ├── ia-act-europeen.md
-│   │   ├── nvidia-blackwell.md
-│   │   └── snowflake-streamlit.md
-│   ├── categories/_index.md
-│   ├── tags/_index.md
-│   └── a-propos.md
-├── i18n/fr.yaml
+│   │   ├── a-propos.md
+│   │   ├── articles/
+│   │   │   ├── _index.md
+│   │   │   ├── alphafold-3.md
+│   │   │   ├── ia-act-europeen.md
+│   │   │   ├── nvidia-blackwell.md
+│   │   │   └── snowflake-streamlit.md
+│   │   ├── categories/_index.md
+│   │   └── tags/_index.md
+│   └── en/
+│   │   ├── _index.md
+│   │   ├── a-propos.md
+│   │   ├── articles/
+│   │   │   ├── _index.md
+│   │   │   ├── alphafold-3.md
+│   │   │   ├── ia-act-europeen.md
+│   │   │   ├── nvidia-blackwell.md
+│   │   │   └── snowflake-streamlit.md
+│   │   ├── categories/_index.md
+│   │   └── tags/_index.md
+├── i18n/
+│   ├── fr.yaml
+│   └── en.yaml
 ├── layouts/
 │   ├── _default/
 │   │   ├── baseof.html
@@ -51,6 +67,7 @@ Blog statique d’actualités et de décryptages sur l’intelligence artificiel
 │       ├── footer.html
 │       ├── head.html
 │       ├── header.html
+│       ├── language-switcher.html
 │       ├── pagination.html
 │       ├── social-links.html
 │       └── structured-data.html
@@ -101,7 +118,7 @@ hugo --minify --panicOnWarning
 La publication passe par une pull request GitHub. Cette méthode conserve l’historique des changements et ne nécessite aucun service d’administration.
 
 1. Créez une branche depuis `main`.
-2. Copiez un fichier exemple de `content/articles/` vers `content/articles/nouvel-article.md`.
+2. Copiez un fichier exemple de `content/fr/articles/` vers `content/fr/articles/nouvel-article.md`, puis créez la version anglaise dans `content/en/articles/nouvel-article.md`.
 3. Renseignez le front matter et le contenu Markdown.
 4. Ajoutez vos visuels dans `static/images/`.
 5. Testez avec `hugo server`, puis `hugo --minify`.
@@ -129,15 +146,21 @@ draft: false
 ---
 ```
 
-`categories` accepte `IA`, `Data` ou les deux. `draft: true` exclut l’article de la production. `ogImage` est optionnel : sans cette clé, l’image Open Graph par défaut est utilisée. Les URL de sources doivent être absolues et cliquables.
+`categories` accepte `IA` ou `AI` selon la langue, `Data`, ou les deux. `draft: true` exclut l’article de la production. `ogImage` est optionnel : sans cette clé, l’image Open Graph par défaut est utilisée. Les URL de sources doivent être absolues et cliquables.
 
 Pour une image insérée dans le texte, placez le fichier dans `static/images/` et utilisez `../../images/nom-du-fichier.png` dans le Markdown.
 
+## Multilingue FR/EN
+
+Le français est servi à la racine et l’anglais sous `/en/`. Le sélecteur de langue utilise les traductions Hugo lorsqu’elles existent et renvoie vers l’autre accueil sinon. Pour qu’un article soit reconnu comme une traduction, donnez-lui le même nom de fichier dans `content/fr/articles/` et `content/en/articles/`.
+
+Les libellés de l’interface sont définis dans `i18n/fr.yaml` et `i18n/en.yaml`. Les indices de recherche sont séparés : `/index.json` pour le français et `/en/index.json` pour l’anglais.
+
 ## Recherche, tags et catégories
 
-Hugo génère `index.json` avec le titre, l’URL, la date, les catégories, les tags, le résumé, le texte et l’image de chaque article. Le script `assets/js/main.js` charge cet index uniquement lorsqu’un visiteur utilise la recherche ou un filtre.
+Hugo génère `index.json` et `en/index.json` avec le titre, l’URL, la date, les catégories, les tags, le résumé, le texte et l’image de chaque article dans la langue correspondante. Le script `assets/js/main.js` charge l’index de la langue active uniquement lorsqu’un visiteur utilise la recherche ou un filtre.
 
-La recherche ignore les accents et porte sur les titres, résumés, catégories, tags et contenus. La page `/tags/` liste tous les tags avec leur nombre d’articles associés. Sans JavaScript, les articles et les pages de tags restent entièrement accessibles.
+La recherche ignore les accents et porte sur les titres, résumés, catégories, tags et contenus. La page `/tags/` liste tous les tags avec leur nombre d’articles associés. Les résumés sont masqués sur l’accueil, mais conservés sur les pages d’articles et de tags. Sans JavaScript, les articles et les pages de tags restent entièrement accessibles.
 
 ## Mode sombre
 
@@ -217,5 +240,4 @@ Cette URL correspond à un site de projet GitHub Pages. Si vous utilisez un doma
 - Remplacer Utterances par Giscus si les discussions GitHub sont préférables.
 - Auto-héberger les polices pour supprimer les requêtes vers Google Fonts.
 - Fournir des couvertures WebP/AVIF et des images Open Graph spécifiques à chaque article.
-- Ajouter le basculement FR/EN pour les articles et l’interface.
 - Ajouter une page de correction des sources ou un flux de relecture éditoriale.
